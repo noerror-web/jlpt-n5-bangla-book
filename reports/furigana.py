@@ -14,6 +14,8 @@ SRC = ROOT / 'jlpt-n5-bangla.txt'
 
 KANJI = re.compile(r'[\u4e00-\u9fff]')
 RUBY_SPAN = re.compile(r'([^\s|《》<>()（）,、。「」]+《[^《》]+》)')
+# Sections whose answers must not be printed as furigana.
+NO_FURIGANA = re.compile(r'^# (?:কাঞ্জি [১-৫]|নমুনা প্রশ্ন: 文字[^#]*\(১–১০\))')
 
 OVERRIDES = {
     '今日': 'きょう', '明日': 'あした', '昨日': 'きのう', '今日中': 'きょうじゅう',
@@ -43,6 +45,7 @@ OVERRIDES = {
     '２月': 'にがつ', '６月': 'ろくがつ', '５月': 'ごがつ', '後で': 'あとで', '出ます': 'でます', '着ます': 'きます',
     '時々': 'ときどき', '出して': 'だして', '出さない': 'ださない', '着て': 'きて',
     '聴解': 'ちょうかい', '聴解試験': 'ちょうかいしけん', '読解': 'どっかい',
+    '普通形': 'ふつうけい',
     '聞': 'きく', '読': 'よむ', '働': 'はたらく', '閉': 'しめる', '習': 'ならう',
 }
 
@@ -164,7 +167,7 @@ def main():
     skip = False
     for i, line in enumerate(lines):
         if line.startswith('# '):
-            skip = bool(re.match(r'# কাঞ্জি [১-৫]', line))
+            skip = bool(NO_FURIGANA.match(line))
         stripped = line.strip()
         if skip:
             continue
