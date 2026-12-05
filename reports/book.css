@@ -58,6 +58,10 @@ table.num th:first-child,table.num td:first-child{width:5%;white-space:nowrap;te
 .dense table{font-size:8pt;line-height:1.3}
 .dense td ruby,.dense th ruby{line-height:1.85}
 .dense td,.dense th{padding:.35mm 1.4mm}
+
+.tight table{font-size:7.4pt;line-height:1.2}
+.tight td rt,.tight th rt{font-size:.42em}
+.tight td,.tight th{padding:.18mm 1mm}
 .compact:not(.dense) td,.compact:not(.dense) th{padding:.42mm 1.4mm}
 .dense td,.dense th{padding:.38mm 1.1mm}
 .dense p{font-size:9.2pt;margin-bottom:1.5mm}
